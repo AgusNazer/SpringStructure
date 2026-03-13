@@ -3,17 +3,19 @@ package com.agusdev.springapp.service;
 import com.agusdev.springapp.dto.CreatePatientRequest;
 import com.agusdev.springapp.dto.PatientResponse;
 import com.agusdev.springapp.entity.Patient;
-import com.agusdev.springapp.repository.PatientRepository;
+import com.agusdev.springapp.repository.IPatientRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class PatientServiceImpl implements IPatientService {
+	@Autowired
 
-	private final PatientRepository patientRepository;
+	private final IPatientRepository patientRepository;
 
-	public PatientServiceImpl(PatientRepository patientRepository) {
+	public PatientServiceImpl(IPatientRepository patientRepository) {
 		this.patientRepository = patientRepository;
 	}
 
@@ -22,6 +24,7 @@ public class PatientServiceImpl implements IPatientService {
 		Patient patient = new Patient();
 		patient.setName(request.getName());
 		patient.setAge(request.getAge());
+
 		
 		Patient saved = patientRepository.save(patient);
 		return new PatientResponse(saved.getIdPaciente(), saved.getName(), saved.getAge());
