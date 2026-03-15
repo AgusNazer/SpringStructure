@@ -6,9 +6,9 @@ import java.util.List;
 
 public interface IPatientService {
 	PatientResponse create(CreatePatientRequest request);
-	PatientResponse getByIdPaciente(Long idPaciente);
+	PatientResponse getByPatientId(Long patientId);
 	List<PatientResponse> getAll();
-	void deleteByIdPaciente(Long idPaciente);
+	void deleteByPatientId(Long patientId);
 }
 
 

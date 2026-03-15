@@ -9,13 +9,7 @@ public class SpringappApplication {
 	public static void main(String[] args)
 	{
 		SpringApplication.run(SpringappApplication.class, args);
-
-		SpringappApplication app = new SpringappApplication();
-		app.HolaMundo();
-
 	}
-	public void HolaMundo(){
-		System.out.println("Hola Mundo");
-	}
+
 
 }

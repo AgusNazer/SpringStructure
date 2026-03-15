@@ -1,25 +1,25 @@
 package com.agusdev.springapp.dto;
 
 public class PatientResponse {
-	private Long idPaciente;
+	private Long patientId;
 	private String name;
 	private int age;
 
 	public PatientResponse() {
 	}
 
-	public PatientResponse(Long idPaciente, String name, int age) {
-		this.idPaciente = idPaciente;
+	public PatientResponse(Long patientId, String name, int age) {
+		this.patientId = patientId;
 		this.name = name;
 		this.age = age;
 	}
 
-	public Long getIdPaciente() {
-		return idPaciente;
+	public Long getPatientId() {
+		return patientId;
 	}
 
-	public void setIdPaciente(Long idPaciente) {
-		this.idPaciente = idPaciente;
+	public void setPatientId(Long patientId) {
+		this.patientId = patientId;
 	}
 
 	public String getName() {

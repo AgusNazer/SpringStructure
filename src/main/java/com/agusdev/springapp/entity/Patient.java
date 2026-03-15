@@ -13,7 +13,7 @@ import lombok.Setter;
 public class Patient {
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
-	private Long idPaciente;
+	private Long patientId;
 	private String name;
 	private int age;
 	private String email;
@@ -21,19 +21,19 @@ public class Patient {
 	public Patient() {
 	}
 
-	public Patient(Long idPaciente, String name, int age, String email) {
-		this.idPaciente = idPaciente;
+	public Patient(Long patientId, String name, int age, String email) {
+		this.patientId = patientId;
 		this.name = name;
 		this.age = age;
 		this.email = email;
 	}
 
-	public Long getIdPaciente() {
-		return idPaciente;
+	public Long getPatientId() {
+		return patientId;
 	}
 
-	public void setIdPaciente(Long idPaciente) {
-		this.idPaciente = idPaciente;
+	public void setPatientId(Long patientId) {
+		this.patientId = patientId;
 	}
 
 	public String getName() {

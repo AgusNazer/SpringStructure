@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PatientServiceImpl implements IPatientService {
@@ -27,33 +28,33 @@ public class PatientServiceImpl implements IPatientService {
 
 		
 		Patient saved = patientRepository.save(patient);
-		return new PatientResponse(saved.getIdPaciente(), saved.getName(), saved.getAge());
+		return new PatientResponse(saved.getPatientId(), saved.getName(), saved.getAge());
 	}
 
 	@Override
-	public PatientResponse getByIdPaciente(Long idPaciente) {
-		Patient patient = patientRepository.findByIdPaciente(idPaciente);
+	public PatientResponse getByPatientId(Long patientId) {
+		Patient patient = patientRepository.findById(patientId).orElse(null);
 		if (patient == null) {
-			throw new RuntimeException("Patient not found with idPaciente: " + idPaciente);
+			throw new RuntimeException("Patient not found with patientId: " + patientId);
 		}
-		return new PatientResponse(patient.getIdPaciente(), patient.getName(), patient.getAge());
+		return new PatientResponse(patient.getPatientId(), patient.getName(), patient.getAge());
 	}
 
 	@Override
 	public List<PatientResponse> getAll() {
 		return patientRepository.findAll()
 			.stream()
-			.map(p -> new PatientResponse(p.getIdPaciente(), p.getName(), p.getAge()))
+			.map(p -> new PatientResponse(p.getPatientId(), p.getName(), p.getAge()))
 			.toList();
 	}
 
 	@Override
-	public void deleteByIdPaciente(Long idPaciente) {
-		Patient patient = patientRepository.findByIdPaciente(idPaciente);
+	public void deleteByPatientId(Long patientId) {
+		Patient patient = patientRepository.findById(patientId).orElse(null);
 		if (patient == null) {
-			throw new RuntimeException("Patient not found with idPaciente: " + idPaciente);
+			throw new RuntimeException("Patient not found with patientId: " + patientId);
 		}
-		patientRepository.deleteByIdPaciente(idPaciente);
+		patientRepository.deleteById(patientId);
 	}
 }
 
